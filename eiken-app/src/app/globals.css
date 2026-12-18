@@ -1,0 +1,9 @@
+/* src/app/globals.css */
+@import "tailwindcss";
+
+/* これを追加することで、Tailwindが動いているか視覚的に確認できます */
+@layer base {
+  body {
+    @apply bg-slate-900 text-white;
+  }
+}
