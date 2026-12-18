@@ -6,65 +6,6 @@ import confetti from "canvas-confetti";
 import { supabase } from "../lib/supabase";
 import { getWrongWords, addWrongWord, removeWrongWord } from "../lib/wrongwords";
 
-export default function TeacherPage() {
-  // パスワード認証用のstateを追加
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [passwordInput, setPasswordInput] = useState("");
-  const [authError, setAuthError] = useState("");
-
-  // ブラウザを開いている間は再入力不要にする
-  useEffect(() => {
-    if (sessionStorage.getItem("teacher_auth") === "true") {
-      setIsAuthenticated(true);
-    }
-  }, []);
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    const correctPassword = process.env.NEXT_PUBLIC_TEACHER_PASSWORD;
-
-    if (passwordInput === correctPassword) {
-      setIsAuthenticated(true);
-      sessionStorage.setItem("teacher_auth", "true");
-      setAuthError("");
-    } else {
-      setAuthError("パスワードが違います");
-    }
-  };
-
-  // 未認証ならパスワード入力画面だけを表示する
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900 text-white p-4">
-        <form
-          onSubmit={handleLogin}
-          className="bg-slate-800 p-8 rounded-2xl shadow-xl w-full max-w-sm space-y-4"
-        >
-          <h1 className="text-xl font-bold text-center">先生用ダッシュボード</h1>
-          <input
-            type="password"
-            value={passwordInput}
-            onChange={(e) => setPasswordInput(e.target.value)}
-            placeholder="パスワードを入力"
-            className="w-full px-4 py-2 rounded-lg bg-slate-700 text-white border border-slate-600 focus:outline-none focus:border-blue-400"
-          />
-          {authError && (
-            <p className="text-red-400 text-sm text-center">{authError}</p>
-          )}
-          <button
-            type="submit"
-            className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 font-bold transition"
-          >
-            ログイン
-          </button>
-        </form>
-      </div>
-    );
-  }
-
-  // 認証済みなら、ここから下に既存のダッシュボードのコードをそのまま返す
-  // return ( ... );
-}
 export default function App() {
   const [view, setView] = useState<"grade-select" | "home" | "quiz">("grade-select");
   const [selectedGrade, setSelectedGrade] = useState<string>("Level 1");
